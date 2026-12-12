@@ -1,0 +1,12 @@
+challenge_csv_row,language,text,expected_label,predicted_label,predicted_probability,second_choice_label,second_choice_probability
+15,tl,PNP-issued clearance ang nakasulat sa requirements ng bagong trabaho ko.,pnp_clearance,nbi_clearance,0.895692,clearance_unspecified,0.063064
+19,tl,May form ako na nagsasabing PNP ang issuing office ng clearance.,pnp_clearance,clearance_unspecified,0.658294,pnp_clearance,0.340469
+28,fil,NBI ang nakalagay na ahensyang dapat pagkunan ko ng clearance.,nbi_clearance,clearance_unspecified,0.709990,nbi_clearance,0.285302
+34,fil,NBI mismo ang tinukoy na issuing agency sa form na natanggap ko.,nbi_clearance,clearance_unspecified,0.657880,nbi_clearance,0.259179
+35,tl,The form says NBI ang dapat mag-issue ng clearance ko.,nbi_clearance,pnp_clearance,0.927832,nbi_clearance,0.043457
+44,en,Do I need to choose an agency before I can apply for this clearance?,clearance_unspecified,other_referral,0.569755,nbi_clearance,0.229177
+48,en,"I was told to get cleared before onboarding, without any more details.",clearance_unspecified,nbi_clearance,0.707613,clearance_unspecified,0.270934
+91,fil,Sa PSA ako pinapakuha ng dokumento para sa application ko.,psa_referral,pnp_clearance,0.946689,nbi_clearance,0.028103
+114,fil,May kailangan akong CENOMAR para sa civil wedding.,other_referral,birth_record,0.318317,clearance_unspecified,0.299483
+115,fil,Hindi ko matukoy kung anong dokumento ang kailangan ko; general assistance ang hanap ko.,other_referral,clearance_unspecified,0.810191,other_referral,0.187926
+119,tl,"Looking for a copy of marriage record, not a birth certificate.",other_referral,birth_record,0.980060,psa_referral,0.019583

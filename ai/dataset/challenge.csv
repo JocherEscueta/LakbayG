@@ -1,0 +1,121 @@
+text,label,language
+The agency that requested my paperwork wrote National Police Clearance on the form.,pnp_clearance,en
+"I need the clearance issued through the PNP system, not an NBI document.",pnp_clearance,en
+Where do I begin if I have to obtain a Philippine National Police clearance?,pnp_clearance,en
+My company requires proof that I completed the national police clearance process.,pnp_clearance,en
+I have to schedule a visit for a PNP clearance application.,pnp_clearance,en
+Please point me to the steps for getting a clearance from the national police.,pnp_clearance,en
+Sa PNP mismo nakalagay sa listahan kung saan ako kukuha ng clearance.,pnp_clearance,fil
+"Ang hinahanap ng recruiter ay National Police Clearance, hindi NBI.",pnp_clearance,fil
+May kailangan akong asikasuhin na clearance mula sa Philippine National Police.,pnp_clearance,fil
+Saan nagsisimula ang pagkuha ng clearance na iniisyu ng pambansang pulisya?,pnp_clearance,fil
+Pinapapunta ako sa PNP para magproseso ng police clearance.,pnp_clearance,fil
+Ang dokumentong hinihingi sa akin ay galing dapat sa PNP.,pnp_clearance,fil
+May appointment akong kailangang ayusin para sa National Police Clearance.,pnp_clearance,fil
+PNP-issued clearance ang nakasulat sa requirements ng bagong trabaho ko.,pnp_clearance,tl
+Need kong magpa-schedule para sa National Police Clearance.,pnp_clearance,tl
+Sa PNP portal daw ako mag-start ng application for police clearance.,pnp_clearance,tl
+"Police clearance from PNP ang kailangan, hindi NBI.",pnp_clearance,tl
+May form ako na nagsasabing PNP ang issuing office ng clearance.,pnp_clearance,tl
+Can you guide me sa pagkuha ng clearance na galing sa national police?,pnp_clearance,tl
+Yung PNP ang nakalista as issuing office para sa clearance ko.,pnp_clearance,tl
+The company specifically listed an NBI document among my pre-employment papers.,nbi_clearance,en
+I have never applied before and need to start an NBI clearance request.,nbi_clearance,en
+Can you show me where an applicant books an appointment with the NBI?,nbi_clearance,en
+My school will not accept the application without an NBI clearance.,nbi_clearance,en
+I was instructed to complete the clearance process at the National Bureau of Investigation.,nbi_clearance,en
+The required issuing agency on my form is the NBI.,nbi_clearance,en
+NBI ang nakalagay na ahensyang dapat pagkunan ko ng clearance.,nbi_clearance,fil
+Kailangan kong magpa-appointment para sa dokumentong iniisyu ng NBI.,nbi_clearance,fil
+Sa National Bureau of Investigation ako inutusan magproseso ng clearance.,nbi_clearance,fil
+NBI clearance ang hinihingi sa aking pre-employment requirements.,nbi_clearance,fil
+Hindi tatanggapin ng paaralan ang papeles ko kung wala ang NBI clearance.,nbi_clearance,fil
+Unang beses kong kukuha ng clearance mula sa NBI; paano magsimula?,nbi_clearance,fil
+NBI mismo ang tinukoy na issuing agency sa form na natanggap ko.,nbi_clearance,fil
+The form says NBI ang dapat mag-issue ng clearance ko.,nbi_clearance,tl
+Need ko mag-book ng appointment sa NBI for my clearance application.,nbi_clearance,tl
+NBI clearance ang specifically requested sa onboarding documents ko.,nbi_clearance,tl
+Can you walk me through yung first-time application sa NBI?,nbi_clearance,tl
+Sa National Bureau of Investigation ako pinapakuha ng clearance.,nbi_clearance,tl
+My school requires an NBI-issued document bago ako makapag-enroll.,nbi_clearance,tl
+Office ng NBI ang nakalagay bilang issuer ng clearance ko.,nbi_clearance,tl
+My checklist says to submit a clearance but does not identify the issuing office.,clearance_unspecified,en
+Someone asked me for an official clearance; I need help figuring out the right one.,clearance_unspecified,en
+Do I need to choose an agency before I can apply for this clearance?,clearance_unspecified,en
+The school form only has a blank labeled government clearance.,clearance_unspecified,en
+"I have a clearance requirement, but the instructions leave out the type.",clearance_unspecified,en
+Can you help me understand what kind of clearance the organization expects?,clearance_unspecified,en
+"I was told to get cleared before onboarding, without any more details.",clearance_unspecified,en
+May nakalagay na clearance sa requirements pero walang pangalan ng ahensya.,clearance_unspecified,fil
+"Pinapakuha ako ng clearance, pero hindi sinabi kung saan mag-a-apply.",clearance_unspecified,fil
+Anong uri ng clearance ang dapat kong isumite kung generic lang ang nakasulat?,clearance_unspecified,fil
+Humihingi sila ng clearance para sa enrollment at wala nang ibang paliwanag.,clearance_unspecified,fil
+May requirement akong clearance pero hindi malinaw kung anong opisina ang mag-iisyu.,clearance_unspecified,fil
+"Sinabihan akong kumuha ng clearance bago magsimula, pero walang detalye.",clearance_unspecified,fil
+Clearance lang ang nasa checklist ko; walang nakalagay na issuing agency.,clearance_unspecified,tl
+"Need daw ng clearance for onboarding, pero hindi specific kung anong kind.",clearance_unspecified,tl
+"May pinapakuha silang government clearance, wala namang office na binanggit.",clearance_unspecified,tl
+Can you help me figure out kung anong clearance ang tinutukoy sa form?,clearance_unspecified,tl
+"Para sa school application ang clearance, pero hindi sinabi kung saan.",clearance_unspecified,tl
+"May clearance requirement ako, pero kulang yung instructions sa type.",clearance_unspecified,tl
+"Clearance ang requirement, pero walang office na nakalagay sa form.",clearance_unspecified,tl
+Could I get the entry from the local civil registry where my birth was recorded?,birth_record,en
+I was registered in Taal and need to ask for a copy of my birth entry.,birth_record,en
+The municipal registrar is where my family registered my birth; I need that record.,birth_record,en
+I need to check how to obtain the local record of my own birth.,birth_record,en
+"My birth registration is with the Taal civil registrar, and I need a certified local copy.",birth_record,en
+Which local office handles a copy of the birth entry filed when I was born?,birth_record,en
+I need help requesting the birth record from the municipality.,birth_record,en
+Sa munisipyo ng Taal nakarehistro ang kapanganakan ko at kailangan ko ng kopya ng tala.,birth_record,fil
+May sarili akong birth entry sa local civil registrar; paano humingi ng kopya?,birth_record,fil
+Sa lokal na civil registry ako pinapakuha ng record ng kapanganakan ko.,birth_record,fil
+Ang kailangan ko ay kopya ng rehistro ng kapanganakan na hawak ng munisipyo.,birth_record,fil
+Sa Taal nairehistro ang kapanganakan ko; saan ako magtatanong para sa record?,birth_record,fil
+Humihingi ako ng sariling tala ng kapanganakan mula sa civil registrar.,birth_record,fil
+Need ko yung local birth record na naka-file sa Taal civil registrar.,birth_record,tl
+"My birth was registered sa Taal, so I need the municipal copy.",birth_record,tl
+Can I request yung birth entry ko sa local civil registry?,birth_record,tl
+Sa munisipyo naka-record yung birth ko; need ko ng copy.,birth_record,tl
+Looking for the local registry copy ng sarili kong birth record.,birth_record,tl
+Need ko ng copy nung birth record na nasa municipal civil registrar.,birth_record,tl
+"Sa Taal municipal registry naka-file yung birth record ko, and I need a copy.",birth_record,tl
+The receiving office will only accept a certificate printed by the Philippine Statistics Authority.,psa_referral,en
+Please help me find the PSA channel for ordering my birth certificate.,psa_referral,en
+"I have to submit the PSA copy, not a municipal registry extract.",psa_referral,en
+Can I request the PSA-issued version of my birth record online?,psa_referral,en
+The document checklist explicitly says PSA birth certificate.,psa_referral,en
+Where can I obtain the certificate through the Philippine Statistics Authority?,psa_referral,en
+My application requires a copy bearing the PSA as issuer.,psa_referral,en
+PSA ang nakasaad na dapat mag-issue ng birth certificate na ipapasa ko.,psa_referral,fil
+Kailangan ko yung kopya ng birth certificate na galing mismo sa Philippine Statistics Authority.,psa_referral,fil
+Sa PSA ako pinapakuha ng dokumento para sa application ko.,psa_referral,fil
+"Ang hinihingi sa akin ay PSA copy, hindi lokal na kopya ng rehistro.",psa_referral,fil
+May requirement na PSA-issued birth certificate sa enrollment ko.,psa_referral,fil
+Saan magre-request ng birth certificate na inisyu ng PSA?,psa_referral,fil
+PSA ang issuing office na nakalagay sa instructions ko para sa birth certificate.,psa_referral,fil
+PSA copy talaga ang hinihingi sa checklist ng employer ko.,psa_referral,tl
+Need ko yung certificate na issued by Philippine Statistics Authority.,psa_referral,tl
+"My school wants the PSA version, not the local civil registry copy.",psa_referral,tl
+Sa PSA website ko raw dapat i-request yung birth certificate ko.,psa_referral,tl
+Can you point me sa PSA para makakuha ng official birth cert?,psa_referral,tl
+Birth certificate na may PSA as issuer ang kailangan ko.,psa_referral,tl
+I need to replace my national ID; can this app guide me?,other_referral,en
+Where should I apply for a marriage certificate?,other_referral,en
+I am trying to register as a voter for the next election.,other_referral,en
+Can someone explain the process for getting a driver's license?,other_referral,en
+I need a copy of my land title from the registry of deeds.,other_referral,en
+How do I request a certificate of no marriage record?,other_referral,en
+I am looking for help with my PhilHealth membership number.,other_referral,en
+Magpapalit ako ng nawawalang national ID; saan ako magsisimula?,other_referral,fil
+Paano kumuha ng marriage certificate para sa kasal namin?,other_referral,fil
+Kailangan kong magparehistro bilang botante.,other_referral,fil
+Saan ako mag-a-apply ng driver's license?,other_referral,fil
+Humihingi ako ng kopya ng titulo ng lupa mula sa registry of deeds.,other_referral,fil
+May kailangan akong CENOMAR para sa civil wedding.,other_referral,fil
+Hindi ko matukoy kung anong dokumento ang kailangan ko; general assistance ang hanap ko.,other_referral,fil
+"Need ko mag-update ng PhilHealth details, hindi clearance or birth record.",other_referral,tl
+How do I apply for a passport renewal?,other_referral,tl
+May concern ako sa TIN registration; saan ako mag-start?,other_referral,tl
+"Looking for a copy of marriage record, not a birth certificate.",other_referral,tl
+Can you help with SSS number registration?,other_referral,tl
+"Not sure kung anong government service ang kailangan ko, wala sa listahan ko.",other_referral,tl

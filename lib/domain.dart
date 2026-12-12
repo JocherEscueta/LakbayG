@@ -237,6 +237,48 @@ class NavigationEngine {
     return true;
   }
 
+  /// Starts the existing questionnaire at the point matching an AI intent.
+  ///
+  /// The AI only selects a starting path. Existing questions still determine
+  /// eligibility and whether the app can show a verified service journey.
+  void startFromIntent(String intent) {
+    restart();
+
+    void chooseAndAdvance(String choiceId) {
+      select(choiceId);
+      if (!next()) {
+        throw StateError('Could not advance navigation for intent: $intent');
+      }
+    }
+
+    switch (intent) {
+      case 'birth_record':
+        chooseAndAdvance('birth');
+        break;
+      case 'psa_referral':
+        chooseAndAdvance('birth');
+        chooseAndAdvance('psa');
+        break;
+      case 'clearance_unspecified':
+        chooseAndAdvance('clearance');
+        chooseAndAdvance('unsure');
+        break;
+      case 'pnp_clearance':
+        chooseAndAdvance('clearance');
+        chooseAndAdvance('pnp');
+        break;
+      case 'nbi_clearance':
+        chooseAndAdvance('clearance');
+        chooseAndAdvance('nbi');
+        break;
+      case 'other_referral':
+        chooseAndAdvance('unsure');
+        break;
+      default:
+        throw ArgumentError.value(intent, 'intent', 'Unsupported intent label');
+    }
+  }
+
   void restart() {
     path
       ..clear()

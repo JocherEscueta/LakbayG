@@ -1,0 +1,16 @@
+challenge_csv_row,language,text,expected_label,predicted_label,predicted_probability,second_choice_label,second_choice_probability
+11,fil,Saan nagsisimula ang pagkuha ng clearance na iniisyu ng pambansang pulisya?,pnp_clearance,clearance_unspecified,0.974125,pnp_clearance,0.015214
+13,fil,Ang dokumentong hinihingi sa akin ay galing dapat sa PNP.,pnp_clearance,nbi_clearance,0.619356,pnp_clearance,0.378096
+19,tl,May form ako na nagsasabing PNP ang issuing office ng clearance.,pnp_clearance,clearance_unspecified,0.844528,pnp_clearance,0.143152
+28,fil,NBI ang nakalagay na ahensyang dapat pagkunan ko ng clearance.,nbi_clearance,clearance_unspecified,0.789848,nbi_clearance,0.209292
+44,en,Do I need to choose an agency before I can apply for this clearance?,clearance_unspecified,nbi_clearance,0.483519,clearance_unspecified,0.471000
+48,en,"I was told to get cleared before onboarding, without any more details.",clearance_unspecified,nbi_clearance,0.910005,clearance_unspecified,0.050471
+68,en,I need help requesting the birth record from the municipality.,birth_record,psa_referral,0.867418,birth_record,0.132256
+91,fil,Sa PSA ako pinapakuha ng dokumento para sa application ko.,psa_referral,pnp_clearance,0.695665,nbi_clearance,0.152803
+104,en,I am trying to register as a voter for the next election.,other_referral,clearance_unspecified,0.352319,pnp_clearance,0.299435
+106,en,I need a copy of my land title from the registry of deeds.,other_referral,birth_record,0.991054,psa_referral,0.008946
+107,en,How do I request a certificate of no marriage record?,other_referral,birth_record,0.414114,psa_referral,0.365178
+108,en,I am looking for help with my PhilHealth membership number.,other_referral,clearance_unspecified,0.513079,other_referral,0.221026
+113,fil,Humihingi ako ng kopya ng titulo ng lupa mula sa registry of deeds.,other_referral,birth_record,0.990015,psa_referral,0.005312
+114,fil,May kailangan akong CENOMAR para sa civil wedding.,other_referral,clearance_unspecified,0.290674,birth_record,0.248201
+119,tl,"Looking for a copy of marriage record, not a birth certificate.",other_referral,birth_record,0.951949,psa_referral,0.048047

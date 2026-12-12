@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'ai/intent_classifier.dart';
 import 'domain.dart';
-import 'storage.dart';
 import 'l10n/app_localizations.dart';
+import 'storage.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -622,11 +623,150 @@ class NavigatorScreen extends StatefulWidget {
 
 class _NavigatorScreenState extends State<NavigatorScreen> {
   NavigationEngine? engine;
+  late final TextEditingController _descriptionController;
+  late final Future<IntentClassifier> _classifierFuture;
+
   bool validation = false;
+  bool _showAiFinder = true;
+  bool _isPredicting = false;
+  IntentPrediction? _prediction;
+  String? _predictionError;
+
+  @override
+  void initState() {
+    super.initState();
+    _descriptionController = TextEditingController();
+    _classifierFuture = IntentClassifier.load();
+  }
+
+  @override
+  void dispose() {
+    _descriptionController.dispose();
+    super.dispose();
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     engine ??= NavigationEngine(context.catalog);
+  }
+
+  bool get _isFilipino => context.state.language == 'fil';
+
+  String _text(String english, String filipino) =>
+      _isFilipino ? filipino : english;
+
+  String _intentTitle(String label) {
+    switch (label) {
+      case 'pnp_clearance':
+        return 'National Police Clearance (PNP)';
+      case 'nbi_clearance':
+        return 'NBI Clearance';
+      case 'clearance_unspecified':
+        return _text(
+          'Clearance (agency not specified)',
+          'Clearance (hindi tinukoy ang ahensya)',
+        );
+      case 'birth_record':
+        return _text('Birth-record copy', 'Kopya ng tala ng kapanganakan');
+      case 'psa_referral':
+        return _text(
+          'PSA-issued birth certificate',
+          'Sertipiko ng kapanganakan mula sa PSA',
+        );
+      case 'other_referral':
+        return _text(
+          'Another government service',
+          'Iba pang serbisyo ng pamahalaan',
+        );
+      default:
+        return _text('Unknown service', 'Hindi kilalang serbisyo');
+    }
+  }
+
+  Future<void> _predictIntent() async {
+    final description = _descriptionController.text.trim();
+    if (description.isEmpty) {
+      setState(() {
+        _prediction = null;
+        _predictionError = _text(
+          'Describe what you need first.',
+          'Ilarawan muna kung ano ang kailangan mo.',
+        );
+      });
+      return;
+    }
+
+    setState(() {
+      _isPredicting = true;
+      _prediction = null;
+      _predictionError = null;
+    });
+
+    try {
+      final classifier = await _classifierFuture;
+      final result = classifier.predict(description);
+      if (!mounted) return;
+
+      setState(() {
+        _isPredicting = false;
+        _prediction = result;
+        if (result == null) {
+          _predictionError = _text(
+            'I could not match enough words to suggest a service. Please use the questionnaire below.',
+            'Kulang ang mga salitang tumugma upang magmungkahi ng serbisyo. Gamitin ang questionnaire.',
+          );
+        }
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _isPredicting = false;
+        _prediction = null;
+        _predictionError = _text(
+          'The AI service finder is unavailable. You can continue with the regular questionnaire.',
+          'Hindi magamit ang AI service finder. Maaari mong ipagpatuloy ang regular na questionnaire.',
+        );
+      });
+    }
+  }
+
+  void _continueWithSuggestion() {
+    final prediction = _prediction;
+    if (prediction == null) return;
+
+    try {
+      engine!.startFromIntent(prediction.label);
+      setState(() {
+        _prediction = null;
+        _predictionError = null;
+        _descriptionController.clear();
+        _showAiFinder = false;
+        validation = false;
+      });
+    } on ArgumentError {
+      setState(() {
+        _predictionError = _text(
+          'This suggestion is not supported. Please use the regular questionnaire.',
+          'Hindi suportado ang mungkahing ito. Gamitin ang regular na questionnaire.',
+        );
+      });
+    } on StateError {
+      setState(() {
+        _predictionError = _text(
+          'The suggestion could not be opened. Please use the regular questionnaire.',
+          'Hindi mabuksan ang mungkahi. Gamitin ang regular na questionnaire.',
+        );
+      });
+    }
+  }
+
+  void _useQuestionnaire() {
+    setState(() {
+      _prediction = null;
+      _predictionError = null;
+      _showAiFinder = false;
+    });
   }
 
   void back() {
@@ -634,6 +774,137 @@ class _NavigatorScreenState extends State<NavigatorScreen> {
       engine!.back();
       validation = false;
     });
+  }
+
+  Widget _buildAiFinder() {
+    final prediction = _prediction;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.auto_awesome_outlined,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    _text('AI-assisted service finder', 'AI service finder'),
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              _text(
+                'Describe the government document or service you need. You can write in English, Filipino or Taglish.',
+                'Ilarawan ang dokumento o serbisyo ng pamahalaan na kailangan mo. Maaari kang sumulat sa English, Filipino o Taglish.',
+              ),
+            ),
+            const SizedBox(height: 14),
+            TextField(
+              controller: _descriptionController,
+              enabled: !_isPredicting,
+              minLines: 2,
+              maxLines: 4,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(
+                hintText: _text(
+                  'Example: I need an NBI clearance for work.',
+                  'Halimbawa: Kailangan ko ng NBI clearance para sa trabaho.',
+                ),
+                alignLabelWithHint: true,
+                prefixIcon: const Icon(Icons.chat_bubble_outline),
+              ),
+              onChanged: (_) {
+                if (_prediction != null || _predictionError != null) {
+                  setState(() {
+                    _prediction = null;
+                    _predictionError = null;
+                  });
+                }
+              },
+            ),
+            const SizedBox(height: 12),
+            FilledButton.icon(
+              onPressed: _isPredicting ? null : _predictIntent,
+              icon: _isPredicting
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.search),
+              label: Text(
+                _isPredicting
+                    ? _text('Checking...', 'Sinusuri...')
+                    : _text('Find service', 'Hanapin ang serbisyo'),
+              ),
+            ),
+            if (_predictionError != null) ...[
+              const SizedBox(height: 10),
+              Notice(_predictionError!, warning: true),
+            ],
+            if (prediction != null) ...[
+              const SizedBox(height: 14),
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.primaryContainer,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _text('AI suggestion', 'Mungkahi ng AI'),
+                      style: Theme.of(context).textTheme.labelLarge,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      _intentTitle(prediction.label),
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      _text(
+                        'Please review this suggestion. LakbayG will still ask the relevant questions before showing a service guide.',
+                        'Suriin ang mungkahing ito. Itatanong pa rin ng LakbayG ang mahahalagang detalye bago magpakita ng gabay.',
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 10),
+              FilledButton(
+                onPressed: _continueWithSuggestion,
+                child: Text(
+                  _text('Continue with suggestion', 'Ituloy ang mungkahi'),
+                ),
+              ),
+            ],
+            TextButton(
+              onPressed: _useQuestionnaire,
+              child: Text(
+                _text(
+                  'Use the regular questionnaire',
+                  'Gamitin ang regular na questionnaire',
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -646,6 +917,11 @@ class _NavigatorScreenState extends State<NavigatorScreen> {
     final referral = question == null && service == null
         ? context.catalog.referrals.firstWhere((r) => r.id == e.current)
         : null;
+    final showAiLanding = question != null &&
+        e.current == 'start' &&
+        e.position == 0 &&
+        _showAiFinder;
+
     return PopScope(
       canPop: e.position == 0,
       onPopInvokedWithResult: (didPop, result) {
@@ -669,7 +945,9 @@ class _NavigatorScreenState extends State<NavigatorScreen> {
         ),
         body: PageBody(
           children: [
-            if (question != null) ...[
+            if (question != null && showAiLanding) ...[
+              _buildAiFinder(),
+            ] else if (question != null) ...[
               LinearProgressIndicator(value: (e.position + 1) / 5),
               const SizedBox(height: 28),
               Text(
@@ -748,6 +1026,10 @@ class _NavigatorScreenState extends State<NavigatorScreen> {
               onPressed: () => setState(() {
                 e.restart();
                 validation = false;
+                _prediction = null;
+                _predictionError = null;
+                _descriptionController.clear();
+                _showAiFinder = true;
               }),
               icon: const Icon(Icons.restart_alt),
               label: Text(context.l.restart),

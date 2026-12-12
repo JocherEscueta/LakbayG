@@ -67,6 +67,7 @@ flutter:
   generate: true
   assets:
     - assets/catalog.json
+    - assets/ai/intent_model_v2.json
   uses-material-design: true
 
   # To add assets to your application, add an assets section, like this:

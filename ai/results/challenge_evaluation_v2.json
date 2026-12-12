@@ -1,0 +1,179 @@
+{
+  "created_at_utc": "2026-12-10T13:16:09.168844+00:00",
+  "run_name": "v2",
+  "algorithm": "Multinomial Naive Bayes",
+  "training_dataset": "ai/dataset/intents_v2.csv",
+  "training_dataset_type": "synthetic_seed_examples",
+  "challenge_dataset": "ai/dataset/challenge.csv",
+  "challenge_dataset_type": "synthetic_independently_authored_examples",
+  "training_examples": 480,
+  "challenge_examples": 120,
+  "vocabulary_size": 1909,
+  "vectorizer": {
+    "type": "CountVectorizer",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "token_pattern": "(?u)\\b[a-z0-9]+\\b"
+  },
+  "smoothing_alpha": 1.0,
+  "labels_in_order": [
+    "birth_record",
+    "clearance_unspecified",
+    "nbi_clearance",
+    "other_referral",
+    "pnp_clearance",
+    "psa_referral"
+  ],
+  "overall_metrics": {
+    "accuracy": 0.9083333333333333,
+    "macro_precision": 0.9110756689704059,
+    "macro_recall": 0.9083333333333333,
+    "macro_f1": 0.9084024162971532
+  },
+  "metrics_by_language": {
+    "en": {
+      "accuracy": 0.95,
+      "macro_precision": 0.9553571428571429,
+      "macro_recall": 0.9523809523809524,
+      "macro_f1": 0.9482905982905984
+    },
+    "fil": {
+      "accuracy": 0.875,
+      "macro_precision": 0.8998015873015873,
+      "macro_recall": 0.8809523809523809,
+      "macro_f1": 0.8743589743589745
+    },
+    "tl": {
+      "accuracy": 0.9,
+      "macro_precision": 0.9067460317460317,
+      "macro_recall": 0.9007936507936508,
+      "macro_f1": 0.9003552003552003
+    }
+  },
+  "classification_report": {
+    "birth_record": {
+      "precision": 0.9090909090909091,
+      "recall": 1.0,
+      "f1-score": 0.9523809523809523,
+      "support": 20.0
+    },
+    "clearance_unspecified": {
+      "precision": 0.8181818181818182,
+      "recall": 0.9,
+      "f1-score": 0.8571428571428571,
+      "support": 20.0
+    },
+    "nbi_clearance": {
+      "precision": 0.8947368421052632,
+      "recall": 0.85,
+      "f1-score": 0.8717948717948718,
+      "support": 20.0
+    },
+    "other_referral": {
+      "precision": 0.9444444444444444,
+      "recall": 0.85,
+      "f1-score": 0.8947368421052632,
+      "support": 20.0
+    },
+    "pnp_clearance": {
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1-score": 0.9,
+      "support": 20.0
+    },
+    "psa_referral": {
+      "precision": 1.0,
+      "recall": 0.95,
+      "f1-score": 0.9743589743589743,
+      "support": 20.0
+    },
+    "accuracy": 0.9083333333333333,
+    "macro avg": {
+      "precision": 0.9110756689704059,
+      "recall": 0.9083333333333333,
+      "f1-score": 0.9084024162971532,
+      "support": 120.0
+    },
+    "weighted avg": {
+      "precision": 0.9110756689704058,
+      "recall": 0.9083333333333333,
+      "f1-score": 0.9084024162971532,
+      "support": 120.0
+    }
+  },
+  "confusion_matrix": {
+    "labels_in_order": [
+      "birth_record",
+      "clearance_unspecified",
+      "nbi_clearance",
+      "other_referral",
+      "pnp_clearance",
+      "psa_referral"
+    ],
+    "values": [
+      [
+        20,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        18,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        17,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        17,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        18,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        19
+      ]
+    ]
+  },
+  "misclassified_examples": 11,
+  "outputs": {
+    "evaluation": "ai/results/challenge_evaluation_v2.json",
+    "misclassified_examples": "ai/results/challenge_misclassified_examples_v2.csv"
+  },
+  "limitations": [
+    "Both datasets contain synthetic examples rather than real user queries.",
+    "The challenge examples were authored separately but are not an independently collected human benchmark.",
+    "The challenge set has been used during iterative development and must not be reported as a final untouched test set.",
+    "These metrics are not evidence of real-world performance.",
+    "Naive Bayes predict_proba values are model scores and are not necessarily calibrated confidence estimates.",
+    "The classifier predicts apparent intent only; it does not determine eligibility or verify current government procedures."
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "created_at_utc": "2026-12-10T13:15:52.418076+00:00",
+  "run_name": "v2",
+  "dataset": "ai/dataset/intents_v2.csv",
+  "dataset_type": "synthetic_seed_examples",
+  "total_examples": 480,
+  "train_examples": 360,
+  "test_examples": 120,
+  "random_state": 42,
+  "test_size": 0.25,
+  "stratification": "label + language",
+  "algorithm": "Multinomial Naive Bayes",
+  "vectorizer": {
+    "type": "CountVectorizer",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "token_pattern": "(?u)\\b[a-z0-9]+\\b"
+  },
+  "smoothing_alpha": 1.0,
+  "labels": [
+    "birth_record",
+    "clearance_unspecified",
+    "nbi_clearance",
+    "other_referral",
+    "pnp_clearance",
+    "psa_referral"
+  ],
+  "overall_metrics": {
+    "accuracy": 0.8833333333333333,
+    "macro_precision": 0.8895162808206286,
+    "macro_recall": 0.8833333333333333,
+    "macro_f1": 0.8801250286861816
+  },
+  "metrics_by_language": {
+    "en": {
+      "accuracy": 0.875,
+      "macro_precision": 0.8859126984126985,
+      "macro_recall": 0.8690476190476191,
+      "macro_f1": 0.8706349206349207
+    },
+    "fil": {
+      "accuracy": 0.85,
+      "macro_precision": 0.8558201058201059,
+      "macro_recall": 0.8452380952380952,
+      "macro_f1": 0.8320027195027194
+    },
+    "tl": {
+      "accuracy": 0.925,
+      "macro_precision": 0.9275793650793651,
+      "macro_recall": 0.9246031746031745,
+      "macro_f1": 0.9244810744810744
+    }
+  },
+  "classification_report": {
+    "birth_record": {
+      "precision": 0.8181818181818182,
+      "recall": 0.9,
+      "f1-score": 0.8571428571428571,
+      "support": 20.0
+    },
+    "clearance_unspecified": {
+      "precision": 1.0,
+      "recall": 0.7,
+      "f1-score": 0.8235294117647058,
+      "support": 20.0
+    },
+    "nbi_clearance": {
+      "precision": 0.9523809523809523,
+      "recall": 1.0,
+      "f1-score": 0.975609756097561,
+      "support": 20.0
+    },
+    "other_referral": {
+      "precision": 0.8333333333333334,
+      "recall": 0.75,
+      "f1-score": 0.7894736842105263,
+      "support": 20.0
+    },
+    "pnp_clearance": {
+      "precision": 0.8695652173913043,
+      "recall": 1.0,
+      "f1-score": 0.9302325581395349,
+      "support": 20.0
+    },
+    "psa_referral": {
+      "precision": 0.8636363636363636,
+      "recall": 0.95,
+      "f1-score": 0.9047619047619048,
+      "support": 20.0
+    },
+    "accuracy": 0.8833333333333333,
+    "macro avg": {
+      "precision": 0.8895162808206286,
+      "recall": 0.8833333333333333,
+      "f1-score": 0.8801250286861816,
+      "support": 120.0
+    },
+    "weighted avg": {
+      "precision": 0.8895162808206287,
+      "recall": 0.8833333333333333,
+      "f1-score": 0.8801250286861818,
+      "support": 120.0
+    }
+  },
+  "confusion_matrix": {
+    "labels_in_order": [
+      "birth_record",
+      "clearance_unspecified",
+      "nbi_clearance",
+      "other_referral",
+      "pnp_clearance",
+      "psa_referral"
+    ],
+    "values": [
+      [
+        18,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        14,
+        1,
+        3,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        20,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        15,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        20,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        19
+      ]
+    ]
+  },
+  "limitation": "The dataset contains synthetic examples. Similar or templated phrases across the split can make these metrics optimistic. Do not interpret them as real-world performance."
+}
